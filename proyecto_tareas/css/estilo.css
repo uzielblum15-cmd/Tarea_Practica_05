@@ -1,0 +1,165 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0e1624;
+  --muted:#9aa7bd;
+  --text:#e6eef8;
+  --accent:#4f46e5;
+  --accent-2:#06b6d4;
+  --danger:#ef4444;
+  --surface-grad: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  --glass: rgba(255,255,255,0.03);
+  --radius:14px;
+  --shadow: 0 8px 30px rgba(2,6,23,0.6);
+  --glass-border: 1px solid rgba(255,255,255,0.04);
+  --transition: 180ms cubic-bezier(.2,.9,.3,1);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#071026 0%, #071127 60%), var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding-bottom:80px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:18px 28px;
+  background: linear-gradient(90deg, rgba(15,23,36,0.6), rgba(7,12,20,0.45));
+  border-bottom:var(--glass-border);
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+.brand{
+  font-weight:700;
+  letter-spacing:0.2px;
+  font-size:1.05rem;
+  color:var(--text);
+}
+
+.nav{display:flex;gap:12px;align-items:center}
+.user{color:var(--muted);font-size:.95rem;margin-right:8px}
+
+.container{
+  max-width:1080px;
+  margin:2.2rem auto;
+  padding:1rem;
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(13,20,30,0.85), rgba(11,16,24,0.9));
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:var(--glass-border);
+}
+
+h2{margin:0 0 12px 0;font-size:1.15rem;color:var(--text)}
+p{margin:0 0 10px 0;color:var(--muted)}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:transparent;
+  color:var(--text);
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,0.04);
+  cursor:pointer;
+  transition:all var(--transition);
+  font-weight:600;
+  font-size:.95rem;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(3,8,20,0.45)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:white}
+.btn.danger{background:transparent;color:var(--text);border:1px solid rgba(239,68,68,0.12)}
+.btn.danger:hover{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.16)}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+  background:transparent;
+}
+.table th,.table td{
+  text-align:left;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  vertical-align:middle;
+  font-size:.95rem;
+  color:var(--muted);
+}
+.table th{color:var(--text);font-weight:600;font-size:.95rem}
+.table tr:hover td{background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00))}
+
+label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+input,select,textarea{
+  width:100%;
+  padding:10px 12px;
+  margin-top:6px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--text);
+  resize:vertical;
+  transition:box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  font-size:.95rem;
+}
+input:focus,select:focus,textarea:focus{outline:none; box-shadow:0 6px 20px rgba(79,70,229,0.08); border-color:rgba(79,70,229,0.18); transform:translateY(-1px)}
+
+textarea{min-height:110px}
+
+.error{
+  background: linear-gradient(90deg, rgba(127,29,29,0.14), rgba(127,29,29,0.06));
+  color:var(--text);
+  border-left:4px solid rgba(239,68,68,0.9);
+  padding:10px 12px;
+  border-radius:8px;
+  margin-bottom:12px;
+  font-weight:600;
+}
+
+.footer{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:12px;
+  background:rgba(5,8,12,0.6);
+  padding:8px 14px;
+  border-radius:999px;
+  color:var(--muted);
+  font-size:.85rem;
+  border:1px solid rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px);
+}
+
+.table-actions{display:flex;gap:8px;align-items:center}
+.small{font-size:.85rem;color:var(--muted)}
+
+/* responsive */
+@media (max-width:880px){
+  .container{padding:12px}
+  .table th,.table td{padding:10px}
+  .topbar{padding:12px}
+  .brand{font-size:1rem}
+  .btn{padding:6px 10px;font-size:.9rem}
+  .card{padding:14px}
+}
+
+/* focus visible accessibility */
+:focus{outline:none}
+a{color:inherit}
